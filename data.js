@@ -46,7 +46,7 @@ const CAPTIONS = [
   'Refactored everything. No regrets. (Some regrets.)',
 ];
 
-const TOTAL_POSTS = 84;
+const TOTAL_POSTS = 20000;
 
 function generatePosts() {
   const rand = mulberry32(42);
