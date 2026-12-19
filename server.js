@@ -12,7 +12,7 @@ const { getPostsPage, isKnownCursor } = require('./data');
 const calculateRouter = require('./routes/calculate');
 
 const app = express();
-app.use('/api', calculateRouter); 
+
 
 // [SAFETY] Security headers: stops clickjacking (X-Frame-Options),
 // MIME-sniffing, and other browser-level tricks. One line, whole category
@@ -34,6 +34,8 @@ app.use(helmet({
 // 500 MB JSON payload and exhaust server memory (denial of service).
 // This API is read-only, but the habit is worth building.
 app.use(express.json({ limit: '10kb' }));
+
+app.use('/api', calculateRouter); 
 
 // Serve the front end (public/index.html, styles.css, app.js).
 app.use(express.static(path.join(__dirname, 'public')));
