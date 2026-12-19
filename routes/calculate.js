@@ -3,7 +3,7 @@ const router = express.Router();
 
 
 // Compound interest calculation API
-router.post('/api/calculate', (req, res) => {
+router.post('/calculate', (req, res) => {
   const { principal, rate, years, timesPerYear } = req.body; //object destructuring shorthand
 
   if ([principal, rate, years, timesPerYear].some(v => v == null)) {
@@ -19,7 +19,7 @@ router.post('/api/calculate', (req, res) => {
 
 let goals = []; // In-memory storage for financial goals
 
-router.post('/api/financial-goal', (req, res) => {
+router.post('/financial-goal', (req, res) => {
   const { principal, rate, years, timesPerYear, goalName } = req.body;
   if ([principal, rate, years, timesPerYear, goalName].some(v => v == null)) {
     return res.status(400).json({ error: 'Missing fields' });
@@ -38,11 +38,11 @@ router.post('/api/financial-goal', (req, res) => {
   res.status(201).json(goal);
 });
 
-router.get('/api/financial-goal', (req, res) => {
+router.get('/financial-goal', (req, res) => {
   res.json(goals);
 });
 
-router.put('/api/financial-goal', (req, res) => {
+router.put('/financial-goal', (req, res) => {
   const { id, updates } = req.body;
   const index = goals.findIndex(goal => goal.id === id);
   if (index === -1) return res.status(404).json({ error: 'Goal not found' });
@@ -50,7 +50,7 @@ router.put('/api/financial-goal', (req, res) => {
   res.json(goals[index]);
 });
 
-router.delete('/api/financial-goal', (req, res) => {
+router.delete('/financial-goal', (req, res) => {
   const { goalId } = req.body;
   goals = goals.filter(goal => goal.id !== goalId);
   res.json({ success: true });
