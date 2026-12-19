@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobile-first: without this, phones render the page zoomed out. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Feed — FED teaching example</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Infinite Feed</h1>
+    <p class="subtitle">Scroll — new posts load as you reach the bottom.</p>
+  </header>
+
+  <main id="feed" class="feed" aria-live="polite"></main>
+
+  <!-- The sentinel is an invisible marker after the feed. When it scrolls
+       into view, IntersectionObserver fires and we fetch the next page.
+       This is the modern replacement for listening to scroll events and
+       doing maths on scrollY — the browser does the watching for us,
+       off the main thread, so scrolling stays smooth. -->
+  <div id="sentinel" aria-hidden="true"></div>
+
+  <div id="status" class="status">
+    <div id="spinner" class="spinner" hidden></div>
+    <p id="status-text"></p>
+    <button id="retry" type="button" hidden>Retry</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

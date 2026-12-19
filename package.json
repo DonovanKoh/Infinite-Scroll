@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2","express-rate-limit":"^7.5.0","helmet":"^8.0.0"},"description":"Teaching example: Instagram-like infinite-scroll feed. Vanilla HTML/CSS/JS front end, Express API with cursor pagination.","main":"server.js","name":"infinite-feed","scripts":{"dev":"node --watch server.js","start":"node server.js"},"version":"1.0.0"}
