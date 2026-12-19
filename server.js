@@ -9,6 +9,8 @@ const express = require('express');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const { getPostsPage, isKnownCursor } = require('./data');
+const calculateRouter = require('./routes/calculate');
+app.use('/api', calculateRouter); 
 
 const app = express();
 
