@@ -10,9 +10,9 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const { getPostsPage, isKnownCursor } = require('./data');
 const calculateRouter = require('./routes/calculate');
-app.use('/api', calculateRouter); 
 
 const app = express();
+app.use('/api', calculateRouter); 
 
 // [SAFETY] Security headers: stops clickjacking (X-Frame-Options),
 // MIME-sniffing, and other browser-level tricks. One line, whole category
